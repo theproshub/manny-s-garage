@@ -3,6 +3,9 @@ import { Plus_Jakarta_Sans, Orbitron } from "next/font/google";
 import "./globals.css";
 import { StickyHeader } from "@/components/sticky-header";
 import { Footer } from "@/components/footer";
+import { VacationNotice } from "@/components/vacation-notice";
+import { AwayGuard } from "@/components/away-guard";
+import { SHOP_AWAY } from "@/lib/away";
 import { localBusinessSchema } from "@/lib/schema";
 
 /**
@@ -71,7 +74,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${plusJakarta.variable} ${orbitron.variable}`}>
+    <html
+      lang="en"
+      className={`${plusJakarta.variable} ${orbitron.variable}`}
+      data-away={SHOP_AWAY ? "" : undefined}
+    >
       <head>
         <script
           type="application/ld+json"
@@ -83,6 +90,12 @@ export default function RootLayout({
         <StickyHeader />
         <div id="content">{children}</div>
         <Footer />
+        {SHOP_AWAY ? (
+          <>
+            <VacationNotice />
+            <AwayGuard />
+          </>
+        ) : null}
       </body>
     </html>
   );

@@ -2054,3 +2054,83 @@ button[aria-label^="Go to slide"]::after {
   text-align: center;
   white-space: nowrap;
 }
+
+/* ── Vacation notice ──
+   The note on the shop door while Manny is away: a sheet of paper with a
+   rubber-stamped CLOSED, over a dimmed page. */
+.vacation-notice {
+  width: min(28rem, calc(100% - 2rem));
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 18px 50px rgba(21, 24, 29, 0.28);
+}
+.vacation-notice::backdrop {
+  background: rgba(21, 24, 29, 0.55);
+}
+.vacation-notice__body {
+  padding: 1.75rem 1.5rem 1.5rem;
+}
+.vacation-notice__stamp {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.25rem 0.75rem;
+  border: 2px solid var(--stamp);
+  border-radius: 0.25rem;
+  color: var(--stamp);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vacation-notice[open] { animation: vacation-notice-in 220ms ease-out; }
+}
+@keyframes vacation-notice-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ── Away: booking and call links switched off ──
+   Same selector list as AWAY_BLOCKED_LINKS in src/lib/away.ts — keep them in
+   step. `data-away` is server-rendered on <html>, so this holds before any
+   script runs; AwayGuard handles keyboard activation and aria-disabled. */
+html[data-away] :is(
+  a[href^="/book"],
+  a[href^="tel:"],
+  a[href^="sms:"],
+  a[href*="squareup.com"],
+  a[href*="portal.ari.app"]
+) {
+  cursor: not-allowed;
+  opacity: 0.45;
+  filter: grayscale(1);
+  box-shadow: none;
+  transform: none;
+}
+
+/* Until AwayGuard is running there is no script to catch the click, so the
+   links take no pointer events at all. Once it runs (data-away-ready), clicks
+   reach it and reopen the vacation notice instead. */
+html[data-away]:not([data-away-ready]) :is(
+  a[href^="/book"],
+  a[href^="tel:"],
+  a[href^="sms:"],
+  a[href*="squareup.com"],
+  a[href*="portal.ari.app"]
+) {
+  pointer-events: none;
+}
+
+/* Stands in for a framed booking calendar while the shop is closed. */
+.book-closed {
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  padding: 1.5rem;
+}

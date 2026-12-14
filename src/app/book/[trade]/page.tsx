@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BookingFrame } from "@/components/booking-frame";
+import { SHOP_AWAY } from "@/lib/away";
 import { BUSINESS } from "@/lib/business";
 import { TRADE_LOCATION } from "@/lib/trade-location";
 import {
@@ -95,6 +96,7 @@ export default async function BookTradePage({ params }: Params) {
                 />
               </div>
 
+              {SHOP_AWAY ? null : (
               <p className="measure mt-6 text-sm text-[var(--ink-muted)]">
                 Pick a time and you’re on the schedule. Nothing sits in a form
                 waiting on us to read it. Stuck, or not sure this is the right
@@ -106,6 +108,7 @@ export default async function BookTradePage({ params }: Params) {
                   {BUSINESS.phone.display}
                 </a>
               </p>
+              )}
             </>
           ) : (
             /* No calendar to frame, so the page does not pretend to be one.

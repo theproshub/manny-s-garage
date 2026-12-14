@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { BookingCalendar } from "@/lib/booking-destinations";
 import { BUSINESS } from "@/lib/business";
+import { SHOP_AWAY } from "@/lib/away";
 
 /**
  * The scheduler, embedded as the attached sheet of the work order.
@@ -56,6 +57,20 @@ export function BookingFrame({
     const t = setTimeout(() => setSlow(true), 6000);
     return () => clearTimeout(t);
   }, []);
+
+  if (SHOP_AWAY) {
+    // No calendar while Manny is away, so going straight to /book/<trade>
+    // cannot put anyone on the schedule.
+    return (
+      <div className="book-closed">
+        <p className="form-header text-lg">Booking is closed for now.</p>
+        <p className="measure mt-2 text-sm text-[var(--ink-muted)]">
+          Manny is on vacation in Africa and there&rsquo;s no set date for his
+          return yet. The {name.toLowerCase()} calendar will open again when he&rsquo;s back.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div>
