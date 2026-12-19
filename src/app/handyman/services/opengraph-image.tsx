@@ -7,3 +7,6 @@ export const contentType = OG_CONTENT_TYPE;
 export default function Image() {
   return ogCard("Handyman prices");
 }
+
+// Built once at build time (required for the Cloudflare static export).
+export const dynamic = "force-static";
